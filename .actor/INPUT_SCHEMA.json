@@ -1,0 +1,40 @@
+{
+    "title": "1688 Scraper Input",
+    "description": "Provide one or more 1688 offer IDs. Each ID is the number in detail.1688.com/offer/<ID>.html",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "offerIds": {
+            "title": "1688 offer IDs",
+            "type": "array",
+            "description": "Product IDs to scrape. Find the ID in the product URL: detail.1688.com/offer/997267311734.html -> the ID is 997267311734. You can paste 1 to 1000 IDs.",
+            "editor": "stringList",
+            "prefill": [
+                "997267311734"
+            ],
+            "items": {
+                "type": "string",
+                "pattern": "^[0-9]{6,20}$"
+            }
+        },
+        "maxItems": {
+            "title": "Maximum products to scrape",
+            "type": "integer",
+            "description": "Upper limit on how many products are processed in this run. Default 5 so the first run finishes in about 10 seconds. Raise it to 50-1000 for bulk runs.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "concurrency": {
+            "title": "Parallel requests",
+            "type": "integer",
+            "description": "How many products are fetched in parallel (1-20). Default 4 keeps memory low and proxy usage efficient. Raise to 8-12 for large batches.",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 20
+        }
+    },
+    "required": [
+        "offerIds"
+    ]
+}
