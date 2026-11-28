@@ -1,16 +1,18 @@
 {
     "title": "1688 Scraper Input",
-    "description": "Provide one or more 1688 offer IDs. Each ID is the number in detail.1688.com/offer/<ID>.html",
+    "description": "Provide one or more 1688 offer IDs to scrape wholesale product data: price tiers, SKU images, weight, dimensions, stock and supplier info. Each ID is the number in detail.1688.com/offer/<ID>.html",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
         "offerIds": {
             "title": "1688 offer IDs",
             "type": "array",
-            "description": "Product IDs to scrape. Find the ID in the product URL: detail.1688.com/offer/997267311734.html -> the ID is 997267311734. You can paste 1 to 1000 IDs.",
+            "description": "1688 product IDs to scrape with this 1688 scraper. Find the ID in the product URL: detail.1688.com/offer/997267311734.html -> the ID is 997267311734. Paste 1 to 1000 IDs for bulk wholesale scraping.",
             "editor": "stringList",
             "prefill": [
-                "997267311734"
+                "997267311734",
+                "970273386730",
+                "810254402346"
             ],
             "items": {
                 "type": "string",
@@ -20,7 +22,7 @@
         "maxItems": {
             "title": "Maximum products to scrape",
             "type": "integer",
-            "description": "Upper limit on how many products are processed in this run. Default 5 so the first run finishes in about 10 seconds. Raise it to 50-1000 for bulk runs.",
+            "description": "Upper limit on how many products are processed in this run. Default 5 so the first run finishes in about 10 seconds. Raise it to 50-1000 for bulk 1688 catalog scraping.",
             "default": 5,
             "minimum": 1,
             "maximum": 1000
