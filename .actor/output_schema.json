@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of the 1688 Product Scraper",
+  "description": "Scraped 1688 product records with weight, dimensions, per-SKU images and tiered pricing.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Products",
+      "description": "All scraped products, one item per offer ID.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "imagesAndSkus": {
+      "type": "string",
+      "title": "Images & SKUs",
+      "description": "Per-SKU images and combination-level pricing.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
