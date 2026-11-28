@@ -1,10 +1,10 @@
-# 1688 Product Scraper - Wholesale Data, SKU Images & Price Tiers
+# 1688 Scraper - Wholesale Products, MOQ, Supplier, SKU Images
 
-[![Apify Store](https://img.shields.io/badge/Apify%20Store-1688%20Product%20Scraper-FF6A00)](https://apify.com/buxian_trade/1688-product-scraper-pro)
+[![Apify Store](https://img.shields.io/badge/Apify%20Store-1688%20Scraper-FF6A00)](https://apify.com/buxian_trade/1688-scraper)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 
-> **Run it without any setup:** [Open on Apify Store →](https://apify.com/buxian_trade/1688-product-scraper-pro) — free during the launch period.
+> **Run it without any setup:** [Open on Apify Store →](https://apify.com/buxian_trade/1688-scraper) — free during the launch period.
 > This repository is the open-source code behind that Actor. Clone it, run it on Apify from Git, or fork it for your own extraction pipeline.
 
 Scrape any 1688.com offer into structured JSON: full quantity price tiers, stock, sales count, package weight and dimensions, one image per SKU option, supplier repeat-purchase rate, and the whole image gallery. No 1688 account, no cookies, no login. Download as JSON, CSV or Excel.
@@ -43,7 +43,7 @@ Or push the code straight to your own Apify Actor and run it from the Console.
 ## Use it as an API
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/buxian_trade~1688-product-scraper-pro/runs?token=YOUR_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/buxian_trade~1688-scraper/runs?token=YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"offerIds":["997267311734"],"maxItems":10}'
 ```
@@ -52,7 +52,7 @@ curl -X POST "https://api.apify.com/v2/acts/buxian_trade~1688-product-scraper-pr
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_TOKEN")
-run = client.actor("buxian_trade/1688-product-scraper-pro").call(
+run = client.actor("buxian_trade/1688-scraper").call(
     run_input={"offerIds": ["997267311734", "624584120263"], "maxItems": 20}
 )
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
@@ -107,7 +107,7 @@ Most 1688 scrapers stop at title + one price. If you source from 1688 for dropsh
 ### Option 2 — API
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/buxian_trade~1688-product-scraper-pro/runs?token=YOUR_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/buxian_trade~1688-scraper/runs?token=YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"offerIds":["997267311734"],"maxItems":10,"concurrency":8}'
 ```
@@ -125,7 +125,7 @@ from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_TOKEN")
 
-run = client.actor("buxian_trade/1688-product-scraper-pro").call(
+run = client.actor("buxian_trade/1688-scraper").call(
     run_input={"offerIds": ["997267311734", "624584120263"], "maxItems": 20}
 )
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
@@ -137,9 +137,9 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 Paste this block into ChatGPT, Claude, Cursor or any agent:
 
 ```text
-Use Apify Actor buxian_trade/1688-product-scraper-pro to scrape 1688.com wholesale
+Use Apify Actor buxian_trade/1688-scraper to scrape 1688.com wholesale
 products by offer ID. Example with ApifyClient:
-client.actor("buxian_trade/1688-product-scraper-pro").call(run_input={"offerIds":["997267311734"],"maxItems":10,"concurrency":8}),
+client.actor("buxian_trade/1688-scraper").call(run_input={"offerIds":["997267311734"],"maxItems":10,"concurrency":8}),
 then read client.dataset(run["defaultDatasetId"]).iterate_items().
 Fields: offerId, url, title, price {min,max,beginAmount,stock,soldCount}, priceTiers,
 supplier {companyName,province,city,repeatRate,verified}, skuProps (per-variant images),
