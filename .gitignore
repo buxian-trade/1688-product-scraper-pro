@@ -1,0 +1,18 @@
+# Secrets & credentials — NEVER commit
+credentials*.json
+apify_config.json
+.env
+.env.*
+*.key
+*.pem
+
+# Apify local storage
+storage/
+apify_storage/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
