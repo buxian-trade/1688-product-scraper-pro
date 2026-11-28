@@ -1,0 +1,86 @@
+{
+    "actorSpecification": 1,
+    "title": "1688 Products",
+    "description": "One record per 1688 product, with pricing, quantity tiers, weight, package dimensions, per-SKU color images and supplier details.",
+    "views": {
+        "overview": {
+            "title": "Products",
+            "description": "Pricing, stock, weight, dimensions and supplier.",
+            "transformation": {
+                "fields": [
+                    "offerId",
+                    "title",
+                    "price.min",
+                    "price.max",
+                    "price.beginAmount",
+                    "price.stock",
+                    "price.soldCount",
+                    "weight_g",
+                    "dimension.length_cm",
+                    "dimension.width_cm",
+                    "dimension.height_cm",
+                    "supplier.companyName",
+                    "imageCount"
+                ],
+                "flatten": ["price", "dimension", "supplier"],
+                "limit": 100
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "offerId": { "label": "Offer ID", "format": "text" },
+                    "title": { "label": "Title", "format": "text" },
+                    "price.min": { "label": "Price min (CNY)", "format": "number" },
+                    "price.max": { "label": "Price max (CNY)", "format": "number" },
+                    "price.beginAmount": { "label": "MOQ", "format": "number" },
+                    "price.stock": { "label": "Stock", "format": "number" },
+                    "price.soldCount": { "label": "Sold", "format": "number" },
+                    "weight_g": { "label": "Weight (g)", "format": "number" },
+                    "dimension.length_cm": { "label": "L (cm)", "format": "number" },
+                    "dimension.width_cm": { "label": "W (cm)", "format": "number" },
+                    "dimension.height_cm": { "label": "H (cm)", "format": "number" },
+                    "supplier.companyName": { "label": "Supplier", "format": "text" },
+                    "imageCount": { "label": "Images", "format": "number" }
+                }
+            }
+        },
+        "skus_and_images": {
+            "title": "SKUs & images",
+            "description": "Per-SKU option images and variant pricing.",
+            "transformation": {
+                "fields": ["offerId", "title", "skuProps", "skuCombos", "images"],
+                "limit": 100
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "offerId": { "label": "Offer ID", "format": "text" },
+                    "title": { "label": "Title", "format": "text" },
+                    "skuProps": { "label": "SKU options", "format": "array" },
+                    "skuCombos": { "label": "SKU combos", "format": "array" },
+                    "images": { "label": "Images", "format": "array" }
+                }
+            }
+        },
+        "pricing": {
+            "title": "Pricing & tiers",
+            "description": "Quantity price tiers and MOQ.",
+            "transformation": {
+                "fields": ["offerId", "title", "price.min", "price.max", "price.beginAmount", "priceTiers"],
+                "flatten": ["price"],
+                "limit": 100
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "offerId": { "label": "Offer ID", "format": "text" },
+                    "title": { "label": "Title", "format": "text" },
+                    "price.min": { "label": "Min price", "format": "number" },
+                    "price.max": { "label": "Max price", "format": "number" },
+                    "price.beginAmount": { "label": "MOQ", "format": "number" },
+                    "priceTiers": { "label": "Tiers", "format": "array" }
+                }
+            }
+        }
+    }
+}
