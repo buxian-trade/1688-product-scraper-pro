@@ -1,0 +1,28 @@
+{
+    "actorSpecification": 1,
+    "name": "1688-product-scraper-pro",
+    "title": "1688 Scraper - 1688 Wholesale Data & SKU Images",
+    "description": "1688 scraper for 1688.com wholesale products. Extract product title, price range, MOQ, stock, quantity price tiers, weight in grams, package dimensions in cm, per-SKU color images, and supplier info. No 1688 account, cookies or login required. Output JSON or CSV ready for Shopify, Shopee, 店小秘 or ERP import.",
+    "version": "0.2",
+    "buildTag": "latest",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "categories": [
+        "ECOMMERCE",
+        "TRACK_PRODUCTS_AND_PRICES",
+        "PRODUCT_SOURCING_AND_PROCUREMENT",
+        "B2B_AND_COMPANY_DATA"
+    ],
+    "defaultRunOptions": {
+        "memoryMbytes": 1024,
+        "timeoutSecs": 300,
+        "build": "latest"
+    },
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "meta": {
+        "templateId": "python-start"
+    }
+}
