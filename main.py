@@ -277,6 +277,13 @@ async def search_offers(proxy_cfg, keyword, limit):
             ids = list(dict.fromkeys(
                 re.findall(r'(?:detail\.1688\.com/offer/|offerId["\s:=]+)(\d{12,})', html)))
             Actor.log.info(f"search '{keyword}' via {url[:60]} -> {len(ids)} ids, {len(html)} bytes")
+            if not ids and len(html) > 5000:
+                # 诊断：页面有内容但没提取到 ID，记录结构特征
+                await Actor.push_data({"probe": "no_ids", "url": url, "bytes": len(html),
+                                       "has_offer_word": "offer" in html,
+                                       "has_detail": "detail.1688.com" in html,
+                                       "json_keys": re.findall(r'"(offerId|dataId|id)"\s*:', html)[:5],
+                                       "snippet": html[:1500]})
             if ids:
                 return ids[:limit]
         except Exception as e:
