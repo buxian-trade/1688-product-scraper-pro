@@ -7,7 +7,7 @@
 > **Run it without any setup:** [Open on Apify Store →](https://apify.com/buxian_trade/1688-scraper) — free during the launch period.
 > This repository is the open-source code behind that Actor. Clone it, run it on Apify from Git, or fork it for your own extraction pipeline.
 
-Scrape any 1688.com offer into structured JSON: full quantity price tiers, stock, sales count, package weight and dimensions, one image per SKU option, supplier repeat-purchase rate, and the whole image gallery. No 1688 account, no cookies, no login. Download as JSON, CSV or Excel.
+Scrape any 1688.com offer into structured JSON: **MOQ (`minOrderQuantity`)**, full quantity price tiers, stock, sales count, package weight and dimensions, one image per SKU option, supplier repeat-purchase rate, and the whole image gallery. No 1688 account, no cookies, no login. Download as JSON, CSV or Excel.
 
 ## Architecture
 
@@ -61,7 +61,6 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 ---
 
-Scrape any 1688.com offer into structured JSON: full quantity price tiers, stock, sales count, package weight and dimensions, one image per SKU option, supplier repeat-purchase rate, and the whole image gallery. No 1688 account, no cookies, no login. Download as JSON, CSV or Excel.
 
 ---
 
@@ -69,6 +68,7 @@ Scrape any 1688.com offer into structured JSON: full quantity price tiers, stock
 
 | ✅ You get | ❌ It is not |
 |---|---|
+| **`minOrderQuantity` (MOQ)** — the factory minimum you must actually order |
 | Quantity price tiers (`priceTiers`) — real wholesale ladder, not one misleading "from" price | Not a keyword search tool (offer IDs only in this version) |
 | Package `weight_g` + `dimension` (L×W×H, cm³) — the fields other 1688 scrapers miss | Not a seller-account tool — reads public product pages only |
 | One `imageUrl` per SKU colour/size option | Not a translations service — titles stay in original Chinese |
@@ -165,6 +165,7 @@ skuCombos, weight_g, dimension {length_cm,width_cm,height_cm,volume_cm3}, images
   "offerId": "997267311734",
   "url": "https://detail.1688.com/offer/997267311734.html",
   "title": "秋冬摇粒绒外套卫衣女加绒加厚拉链开衫立领抓绒衣休闲保暖上衣",
+  "minOrderQuantity": 1,
   "price": {
     "min": 23, "max": 24, "beginAmount": 1,
     "stock": 34833, "soldCount": 4636, "currency": "CNY"
@@ -233,7 +234,7 @@ The actor reads publicly available product pages only — no login, no account d
 No. The scraper handles the anti-bot layer with residential proxy rotation and browser TLS fingerprinting. You only supply offer IDs.
 
 **Can I search by keyword instead of offer ID?**
-Not in this version — offer IDs only. 1688 keyword search requires a login session, which we deliberately avoid so you never have to share credentials.
+Offer IDs only — this is deliberate. 1688's keyword search endpoints are behind a bot gate that returns a challenge page rather than results (we verified this across 7 endpoints, and competing actors return 0 results for the same reason). Offer-ID mode is unaffected and reliable. Keyword mode may be added if 1688 opens a stable search path.
 
 **Are titles translated?**
 No. Titles, SKU names and supplier names stay in the original Chinese. Field names are in English.
