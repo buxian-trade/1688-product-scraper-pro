@@ -181,6 +181,8 @@ def parse_product(data: dict, offer_id: str, html: str = ""):
         "url": f"https://detail.1688.com/offer/{offer_id}.html",
         "title": title,
         "price": price,
+        # MOQ at top level so it is findable without digging into price{}
+        "minOrderQuantity": price.get("beginAmount"),
         "priceTiers": tiers,
         "supplier": supplier,
         "skuProps": props,
