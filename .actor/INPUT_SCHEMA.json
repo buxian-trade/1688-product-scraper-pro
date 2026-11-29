@@ -41,8 +41,5 @@
             "description": "Search 1688 by keyword instead of offer IDs, e.g. 女装 or wireless earbuds. Leave empty when using offer IDs.",
             "editor": "textfield"
         }
-    },
-    "required": [
-        "offerIds"
-    ]
+    }
 }
