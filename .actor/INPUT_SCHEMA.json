@@ -1,6 +1,6 @@
 {
     "title": "1688 Scraper Input",
-    "description": "Provide one or more 1688 offer IDs to scrape wholesale product data: price tiers, SKU images, weight, dimensions, stock and supplier info. Each ID is the number in detail.1688.com/offer/<ID>.html",
+    "description": "Provide 1688 offer IDs, or a search keyword. Offer ID is the number in detail.1688.com/offer/<ID>.html",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
@@ -34,6 +34,12 @@
             "default": 4,
             "minimum": 1,
             "maximum": 20
+        },
+        "keyword": {
+            "title": "Search keyword (optional)",
+            "type": "string",
+            "description": "Search 1688 by keyword instead of offer IDs, e.g. 女装 or wireless earbuds. Leave empty when using offer IDs.",
+            "editor": "textfield"
         }
     },
     "required": [
