@@ -248,6 +248,42 @@ async def scrape_one(ctx, offer_id, proxy_cfg, sem, stats):
         return None
 
 
+async def search_offers(proxy_cfg, keyword, limit):
+    """关键词搜索：返回 offer ID 列表。多端点依次尝试，任一成功即返回。"""
+    import urllib.parse
+
+    k_gbk = urllib.parse.quote(keyword.encode("gbk"))
+    k_utf = urllib.parse.quote(keyword)
+    endpoints = [
+        f"https://s.1688.com/selloffer/offer_search.htm?keywords={k_gbk}",
+        f"https://s.1688.com/selloffer/offer_search.htm?keywords={k_utf}",
+        f"https://m.1688.com/page/offerlist_0.htm?keywords={k_utf}",
+    ]
+
+    for url in endpoints:
+        try:
+            sid = uuid.uuid4().hex
+            proxy_url = await proxy_cfg.new_url(session_id=sid)
+            proxies = {"http": proxy_url, "https": proxy_url}
+            r = await asyncio.to_thread(
+                cffi.get, url, impersonate=random.choice(IMPS), proxies=proxies,
+                headers={"Referer": "https://www.1688.com/",
+                         "Accept-Language": "zh-CN,zh;q=0.9"},
+                timeout=35, allow_redirects=True)
+            html = r.text or ""
+            if "/punish" in html or "x5secdata" in html:
+                Actor.log.warning(f"blocked by punish: {url[:70]}")
+                continue
+            ids = list(dict.fromkeys(
+                re.findall(r'(?:detail\.1688\.com/offer/|offerId["\s:=]+)(\d{12,})', html)))
+            Actor.log.info(f"search '{keyword}' via {url[:60]} -> {len(ids)} ids, {len(html)} bytes")
+            if ids:
+                return ids[:limit]
+        except Exception as e:
+            Actor.log.warning(f"search endpoint failed {url[:60]}: {str(e)[:100]}")
+    return []
+
+
 async def main():
     async with Actor:
         inp = await Actor.get_input() or {}
@@ -256,15 +292,6 @@ async def main():
         max_items = int(inp.get("maxItems") or 50)
         concurrency = min(int(inp.get("concurrency") or 8), 20)
 
-        if keyword and not offer_ids:
-            Actor.log.warning("keyword search not supported yet in v0.1; use offerIds")
-            offer_ids = []
-        offer_ids = offer_ids[:max_items]
-
-        if not offer_ids:
-            Actor.log.error("no offerIds provided")
-            return
-
         # 1688 只放行住宅代理（数据中心代理会被跳登录页/验证）
         proxy_cfg = await Actor.create_proxy_configuration(
             groups=["RESIDENTIAL"],
@@ -272,6 +299,19 @@ async def main():
         )
         if not proxy_cfg:
             Actor.log.error("no residential proxy available")
+            return
+
+        # 关键词模式：先搜索拿到 offer ID
+        if keyword and not offer_ids:
+            Actor.log.info(f"keyword mode: '{keyword}'")
+            offer_ids = await search_offers(proxy_cfg, keyword, max_items)
+            if not offer_ids:
+                Actor.log.error(f"keyword search returned no offers for '{keyword}'")
+                return
+        offer_ids = offer_ids[:max_items]
+
+        if not offer_ids:
+            Actor.log.warning("no offerIds or keyword provided")
             return
 
         sem = asyncio.Semaphore(concurrency)
