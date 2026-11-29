@@ -257,7 +257,11 @@ async def search_offers(proxy_cfg, keyword, limit):
     endpoints = [
         f"https://s.1688.com/selloffer/offer_search.htm?keywords={k_gbk}",
         f"https://s.1688.com/selloffer/offer_search.htm?keywords={k_utf}",
+        f"https://s.1688.com/page/offerlist_0.htm?keywords={k_utf}",
         f"https://m.1688.com/page/offerlist_0.htm?keywords={k_utf}",
+        f"https://m.1688.com/offer_search/-6B.html?keywords={k_utf}",
+        f"https://www.1688.com/selloffer/offer_search.htm?keywords={k_utf}",
+        f"https://so.1688.com/selloffer/offer_search.htm?keywords={k_utf}",
     ]
 
     for url in endpoints:
